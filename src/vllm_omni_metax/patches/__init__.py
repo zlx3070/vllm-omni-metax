@@ -36,5 +36,5 @@ __all__ = [
     "apply_wan_sync_patch",
     "use_current_stream_for_runner_init",
     "apply_voxcpm2_tokenizer_patch",
-    "apply_voxcpm2_tokenizer_patch",
+    "apply_voxcpm_sound_accuracy_patch"
 ]
