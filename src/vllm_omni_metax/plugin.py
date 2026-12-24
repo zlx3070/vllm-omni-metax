@@ -160,6 +160,18 @@ def _apply_metax_patches() -> None:
             exc_info=True,
         )
 
+
+    # VoxCPM2 sound accuracy fix
+    try:
+        from vllm_omni_metax.patches import apply_voxcpm_sound_accuracy_patch
+
+        apply_voxcpm_sound_accuracy_patch()
+    except Exception:
+        logger.warning(
+            "Failed to apply VoxCPM2 sound accuracy patch.",
+            exc_info=True,
+        )
+
     # Deploy resolution patch may have been deferred because
     # config_factory was still initialising during platform detection.
     # Retry after a short delay so the import call stack can unwind.
